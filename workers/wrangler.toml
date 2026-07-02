@@ -1,0 +1,14 @@
+name = "fluxvpn"
+main = "workers/vless-reality-worker.js"
+compatibility_date = "2024-01-01"
+
+# Конфигурация для Cloudflare Workers
+[vars]
+SERVER_NAME = "www.microsoft.com"
+PORT = 443
+
+# Деплой
+# wrangler deploy
+
+# Локальная разработка
+# wrangler dev

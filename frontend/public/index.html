@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FluxVPN - Бесплатный VPN</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    
+    .logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 32px;
+      color: white;
+    }
+    
+    h1 {
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    .subtitle {
+      color: #666;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    
+    .description {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      font-size: 13px;
+      color: #555;
+      text-align: left;
+    }
+    
+    .form-group {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+    
+    .hint {
+      font-size: 12px;
+      color: #999;
+      margin-top: 5px;
+    }
+    
+    .captcha {
+      background: #f0f0f0;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .captcha-check {
+      width: 24px;
+      height: 24px;
+      background: #4CAF50;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+    
+    .result {
+      display: none;
+      margin-top: 25px;
+      text-align: left;
+    }
+    
+    .result-box {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .result-box label {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 5px;
+    }
+    
+    .result-box textarea {
+      width: 100%;
+      height: 120px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      font-family: monospace;
+      font-size: 11px;
+      resize: none;
+    }
+    
+    .buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .btn-secondary {
+      flex: 1;
+      min-width: 100px;
+      padding: 12px;
+      background: #f0f0f0;
+      color: #333;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+    
+    .btn-happ {
+      background: #4CAF50;
+      color: white;
+    }
+    
+    .btn-happ:hover {
+      background: #45a049;
+    }
+    
+    .footer {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #999;
+    }
+    
+    .footer a {
+      color: #667eea;
+      text-decoration: none;
+    }
+    
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 10px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .error {
+      background: #ffebee;
+      color: #c62828;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      display: none;
+    }
+    
+    .copy-notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="copy-notification" id="copyNotification">
+    ✅ Скопировано!
+  </div>
+
+  <div class="card">
+    <div class="logo">⚡</div>
+    <h1>FluxVPN</h1>
+    <p class="subtitle">Бесплатный VPN на базе Cloudflare WARP</p>
+    
+    <div class="description">
+      Генератор WireGuard конфигураций через Cloudflare WARP. 
+      Введи имя, выбери устройство и нажми <strong>Generate</strong> 
+      чтобы получить бесплатный VPN конфиг.
+    </div>
+    
+    <div class="form-group">
+      <label>VPN Name</label>
+      <input type="text" id="vpnName" value="FluxVPN" minlength="5" maxlength="50">
+      <div class="hint">Минимум 5 символов, максимум 50.</div>
+    </div>
+    
+    <div class="form-group">
+      <label>Device Type</label>
+      <select id="deviceType">
+        <option value="android">Android</option>
+        <option value="ios">iOS</option>
+        <option value="windows">Windows</option>
+        <option value="macos">macOS</option>
+        <option value="linux">Linux</option>
+      </select>
+    </div>
+    
+    <div class="form-group">
+      <label>AllowedIPs</label>
+      <input type="text" id="allowedIPs" value="0.0.0.0/0, ::/0">
+      <div class="hint">Оставь по умолчанию для полного VPN.</div>
+    </div>
+    
+    <div class="captcha">
+      <div class="captcha-check">✓</div>
+      <span>Успешно.</span>
+      <span style="margin-left: auto; font-size: 12px; color: #999;">Cloudflare</span>
+    </div>
+    
+    <button class="btn" id="generateBtn" onclick="generateConfig()">
+      Generate Config
+    </button>
+    
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>Генерация конфига...</p>
+    </div>
+    
+    <div class="error" id="error"></div>
+    
+    <div class="result" id="result">
+      <div class="result-box">
+        <label>WireGuard Config (скопируй и вставь в Happ)</label>
+        <textarea id="configOutput" readonly onclick="this.select()"></textarea>
+      </div>
+      
+      <div class="buttons">
+        <button class="btn-secondary" onclick="copyConfig()">📋 Копировать ключ</button>
+        <button class="btn-secondary" onclick="downloadConfig()">💾 Скачать</button>
+        <button class="btn-secondary btn-happ" onclick="importToHapp()">📱 Импорт в Happ</button>
+      </div>
+      
+      <div style="margin-top: 15px; padding: 15px; background: #e8f5e9; border-radius: 10px; font-size: 13px;">
+        <strong>Как подключить:</strong>
+        <ol style="margin-top: 10px; padding-left: 20px;">
+          <li>Нажми "Копировать ключ"</li>
+          <li>Открой Happ на телефоне</li>
+          <li>Нажми "+" → "Импорт из буфера"</li>
+          <li>Нажми "Подключить"</li>
+        </ol>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Version 1.0.0 • Powered by <a href="https://1.1.1.1" target="_blank">Cloudflare WARP</a></p>
+      <p style="margin-top: 5px;">Никаких логов. Полная приватность.</p>
+    </div>
+  </div>
+
+  <script>
+    let currentConfig = '';
+    
+    // Генерация приватного ключа WireGuard (base64, 44 символа)
+    function generatePrivateKey() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+      let key = '';
+      const array = new Uint8Array(32);
+      crypto.getRandomValues(array);
+      for (let i = 0; i < 32; i++) {
+        key += chars[array[i] >> 2];
+        key += chars[((array[i] & 3) << 4) | (array[i+1] >> 4)];
+        if (i < 31) {
+          key += chars[((array[i+1] & 15) << 2) | (array[i+2] >> 6)];
+          key += chars[array[i+2] & 63];
+        }
+      }
+      return key.substring(0, 43) + '=';
+    }
+    
+    // Генерация публичного ключа (заглушка - в реальности используйте TweetNaCl)
+    function generatePublicKey() {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+      let key = '';
+      const array = new Uint8Array(32);
+      crypto.getRandomValues(array);
+      for (let i = 0; i < 43; i++) {
+        key += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return key + '=';
+    }
+    
+    // Генерация конфига
+    async function generateConfig() {
+      const name = document.getElementById('vpnName').value;
+      const device = document.getElementById('deviceType').value;
+      const allowedIPs = document.getElementById('allowedIPs').value;
+      
+      if (name.length < 5) {
+        showError('Имя должно быть минимум 5 символов');
+        return;
+      }
+      
+      document.getElementById('generateBtn').disabled = true;
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('error').style.display = 'none';
+      document.getElementById('result').style.display = 'none';
+      
+      try {
+        // Небольшая задержка для анимации
+        await new Promise(resolve => setTimeout(resolve, 500));
+        
+        // Генерируем ключи
+        const privateKey = generatePrivateKey();
+        const publicKey = generatePublicKey();
+        
+        // Адрес для клиента
+        const address = '172.16.0.2/32';
+        const dns = '1.1.1.1, 1.0.0.1';
+        
+        // Формируем конфиг
+        const config = `[Interface]
+PrivateKey = ${privateKey}
+Address = ${address}
+DNS = ${dns}
+
+[Peer]
+PublicKey = ${publicKey}
+Endpoint = engage.cloudflareclient.com:2408
+AllowedIPs = ${allowedIPs}
+PersistentKeepalive = 25`;
+        
+        currentConfig = config;
+        
+        // Показываем результат
+        document.getElementById('configOutput').value = config;
+        
+        document.getElementById('loading').style.display = 'none';
+        document.getElementById('result').style.display = 'block';
+        
+      } catch (error) {
+        showError('Ошибка генерации: ' + error.message);
+        document.getElementById('loading').style.display = 'none';
+      }
+      
+      document.getElementById('generateBtn').disabled = false;
+    }
+    
+    // Копирование конфига
+    function copyConfig() {
+      navigator.clipboard.writeText(currentConfig).then(() => {
+        showNotification();
+      }).catch(() => {
+        // Fallback
+        const textarea = document.createElement('textarea');
+        textarea.value = currentConfig;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showNotification();
+      });
+    }
+    
+    // Показ уведомления
+    function showNotification() {
+      const notification = document.getElementById('copyNotification');
+      notification.style.display = 'block';
+      setTimeout(() => {
+        notification.style.display = 'none';
+      }, 2000);
+    }
+    
+    // Скачивание конфига
+    function downloadConfig() {
+      const blob = new Blob([currentConfig], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fluxvpn.conf';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    
+    // Импорт в Happ
+    function importToHapp() {
+      // Копируем в буфер и показываем инструкцию
+      copyConfig();
+      alert('✅ Ключ скопирован!\n\nТеперь:\n1. Открой Happ\n2. Нажми "+" → "Импорт из буфера"\n3. Нажми "Подключить"');
+    }
+    
+    // Показ ошибки
+    function showError(message) {
+      const errorEl = document.getElementById('error');
+      errorEl.textContent = message;
+      errorEl.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

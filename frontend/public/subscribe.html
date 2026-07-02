@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FluxVPN - Подключиться</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      text-align: center;
+    }
+    
+    .logo {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+    
+    h1 {
+      font-size: 32px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    
+    .link-box {
+      background: #f5f5f5;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 12px;
+      text-align: left;
+      position: relative;
+    }
+    
+    .link-box label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #333;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 10px;
+      transition: transform 0.2s;
+    }
+    
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+    
+    .instructions {
+      background: #e8f5e9;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: left;
+      margin-top: 20px;
+    }
+    
+    .instructions h3 {
+      margin-bottom: 15px;
+      color: #2e7d32;
+    }
+    
+    .instructions ol {
+      padding-left: 20px;
+    }
+    
+    .instructions li {
+      margin-bottom: 10px;
+      color: #555;
+    }
+    
+    .footer {
+      margin-top: 25px;
+      font-size: 12px;
+      color: #999;
+    }
+    
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 1000;
+    }
+    
+    .devices {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    
+    .device {
+      background: #f5f5f5;
+      padding: 15px 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    
+    .device-icon {
+      font-size: 24px;
+      margin-bottom: 5px;
+    }
+    
+    .device-name {
+      font-size: 12px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="notification" id="notification">
+    ✅ Ссылка скопирована!
+  </div>
+
+  <div class="card">
+    <div class="logo">⚡</div>
+    <h1>FluxVPN</h1>
+    <p class="subtitle">Бесплатный VPN через Cloudflare WARP</p>
+    
+    <div class="link-box">
+      <label>Ссылка для подключения:</label>
+      <div id="subLink">https://raw.githubusercontent.com/TVOY_ACCAUNT/FluxVPN/refs/heads/main/fluxvpn.txt</div>
+    </div>
+    
+    <button class="btn" onclick="copyLink()">
+      📋 Копировать ссылку
+    </button>
+    
+    <button class="btn btn-secondary" onclick="openHapp()">
+      📱 Открыть Happ
+    </button>
+    
+    <div class="devices">
+      <div class="device">
+        <div class="device-icon">🤖</div>
+        <div class="device-name">Android</div>
+      </div>
+      <div class="device">
+        <div class="device-icon">🍎</div>
+        <div class="device-name">iOS</div>
+      </div>
+      <div class="device">
+        <div class="device-icon">🖥️</div>
+        <div class="device-name">Windows</div>
+      </div>
+      <div class="device">
+        <div class="device-icon">💻</div>
+        <div class="device-name">macOS</div>
+      </div>
+    </div>
+    
+    <div class="instructions">
+      <h3>Как подключиться:</h3>
+      <ol>
+        <li>Нажми "Копировать ссылку"</li>
+        <li>Открой приложение Happ</li>
+        <li>Нажми "+" → "Добавить по ссылке"</li>
+        <li>Вставь ссылку и нажми "Подключить"</li>
+      </ol>
+    </div>
+    
+    <div class="footer">
+      <p>Powered by Cloudflare WARP • 10 ГБ/мес бесплатно</p>
+      <p style="margin-top: 5px;">Никаких логов. Полная приватность.</p>
+    </div>
+  </div>
+
+  <script>
+    const subLink = document.getElementById('subLink').textContent;
+    
+    function copyLink() {
+      navigator.clipboard.writeText(subLink).then(() => {
+        const notification = document.getElementById('notification');
+        notification.style.display = 'block';
+        setTimeout(() => {
+          notification.style.display = 'none';
+        }, 2000);
+      });
+    }
+    
+    function openHapp() {
+      window.location.href = 'happ://';
+    }
+  </script>
+</body>
+</html>

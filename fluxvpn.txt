@@ -1,0 +1,24 @@
+# profile-update-interval: 1
+# profile-title: FluxVPN
+# FluxVPN - Бесплатный VPN через Cloudflare WARP
+# Скопируй эту ссылку и вставь в Happ
+#
+# Как подключиться:
+# 1. Скопируй ссылку на этот файл
+# 2. Открой Happ → "+" → "Добавить по ссылке"
+# 3. Вставь ссылку
+# 4. Нажми "Подключить"
+#
+# Telegram: @FluxVPN_Bot
+# Сайт: fluxvpn.vercel.app
+
+[Interface]
+PrivateKey = kFaRw7EB0uDBFVbqfAv3EPO8jnwDbZ1qzHhtZdkZyU8=
+Address = 172.16.0.2/32
+DNS = 1.1.1.1, 1.0.0.1
+MTU = 1280
+
+[Peer]
+PublicKey = bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=
+AllowedIPs = 0.0.0.0/0, ::/0
+Endpoint = engage.cloudflareclient.com:2408
